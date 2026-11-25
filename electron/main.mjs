@@ -79,6 +79,7 @@ function createWindow() {
     minWidth: 1100,
     minHeight: 700,
     title: 'Voxwild',
+    icon: join(here, '..', 'build', 'icon.png'),
     backgroundColor: '#0e0f12',
     autoHideMenuBar: true,
     webPreferences: {

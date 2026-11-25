@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a2f8f"/>
+      <stop offset="1" stop-color="#14112f"/>
+    </linearGradient>
+    <radialGradient id="moonGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0.6" stop-color="#f5c26b" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#f5c26b" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="tile"><rect width="1024" height="1024" rx="228"/></clipPath>
+  </defs>
+  <g clip-path="url(#tile)">
+    <rect width="1024" height="1024" fill="url(#sky)"/>
+    <circle cx="430" cy="560" r="290" fill="url(#moonGlow)"/>
+    <circle cx="430" cy="560" r="200" fill="#f5c26b"/>
+    <!-- howling wolf: head tilted up, open mouth, ruff on the neck -->
+    <path fill="#14112f" stroke="#14112f" stroke-width="10" stroke-linejoin="round" d="
+      M150 1024 L250 780 L285 620 L250 470 L300 330 L395 440 L470 420 L560 360
+      L680 282 L712 280 L722 312 L672 344 L612 384 L668 384 L656 408 L585 458
+      L545 520 L565 600 L530 640 L580 690 L540 730 L600 780 L560 820 L640 1024 Z"/>
+    <!-- eye -->
+    <path fill="#f5c26b" d="M486 412 L530 392 L516 418 Z"/>
+    <!-- howl as sound waves -->
+    <g fill="none" stroke="#fff" stroke-linecap="round" stroke-width="36">
+      <path d="M732 222 A80 80 0 0 1 790 300" opacity=".95"/>
+      <path d="M750 154 A150 150 0 0 1 860 294" opacity=".7"/>
+      <path d="M768 86 A220 220 0 0 1 930 288" opacity=".45"/>
+    </g>
+  </g>
+</svg>

@@ -183,3 +183,6 @@ select.input { cursor: pointer; }
   box-shadow: 0 10px 30px rgba(0, 0, 0, .4); max-width: 640px;
 }
 .toast.err { border-color: rgba(255, 90, 95, .6); color: #ffb3b5; }
+
+/* App icon in the header */
+.logo-img { width: 22px; height: 22px; border-radius: 6px; display: block; }

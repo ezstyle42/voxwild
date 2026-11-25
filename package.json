@@ -16,7 +16,8 @@
     "dist:win": "vite build && electron-builder --win",
     "dist:mac": "vite build && electron-builder --mac",
     "dist:linux": "vite build && electron-builder --linux",
-    "smoke": "vite build && electron . --smoke-test"
+    "smoke": "vite build && electron . --smoke-test",
+    "icons": "electron scripts/render-icons.mjs"
   },
   "build": {
     "appId": "nl.voxwild.app",
@@ -28,7 +29,8 @@
       "dist/**",
       "electron/**",
       "shared/**",
-      "package.json"
+      "package.json",
+      "build/icon.png"
     ],
     "win": {
       "target": [
@@ -45,7 +47,8 @@
             "x64"
           ]
         }
-      ]
+      ],
+      "icon": "build/icon.ico"
     },
     "mac": {
       "target": [
@@ -70,7 +73,8 @@
       },
       "hardenedRuntime": true,
       "entitlements": "build/entitlements.mac.plist",
-      "entitlementsInherit": "build/entitlements.mac.plist"
+      "entitlementsInherit": "build/entitlements.mac.plist",
+      "icon": "build/icon.png"
     },
     "linux": {
       "target": [
@@ -89,7 +93,8 @@
       ],
       "category": "Office",
       "maintainer": "Voxwild",
-      "synopsis": "Audio transcriberen en notuleren met Mistral"
+      "synopsis": "Audio transcriberen en notuleren met Mistral",
+      "icon": "build/icon.png"
     },
     "artifactName": "${productName}-${version}-${os}-${arch}.${ext}",
     "publish": null

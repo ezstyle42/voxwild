@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="utf-8" />
+    <title>Voxwild · App-icoon</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Voxwild app-icoon</h1>
+      <p>Drie speelse "wilde" concepten — dier + geluid · <b style="color:#3ecf8e">gekozen: A</b></p>
+    </header>
+    <div class="concepts" id="concepts"></div>
+    <script type="module">
+      const concepts = [
+        ['wolf', 'A · Huilende wolf ✓ gekozen', 'Een wolf huilt naar de maan; het gehuil wordt geluidsgolven. Op 16–32 px gebruikt Windows een vereenvoudigde versie.'],
+        ['bird', 'B · Zingende vogel', 'Een zangvogel waarvan het lied een golfvorm is. Vriendelijk en licht.'],
+        ['owl', 'C · Luisterende uil', 'De wijze uil die meeluistert en notuleert; de borst is een golfvorm.'],
+      ];
+      // The chosen wolf uses its simplified drawing at small sizes, like the real .ico.
+      const img = (k, cls) => `<img class="${cls}" src="${k === 'wolf' && /s(16|24|32)/.test(cls) ? 'wolf-small' : k}.svg" alt="" />`;
+      document.getElementById('concepts').innerHTML = concepts.map(([k, name, tag]) => `
+        <section class="concept" ${k === 'wolf' ? 'style="border-color:#3ecf8e"' : ''}>
+          <h2>${name}</h2>
+          <p class="tag">${tag}</p>
+          <div class="hero">${img(k, 'big')}</div>
+          <div class="sizes">
+            <div class="strip dark">${img(k, 's64')}${img(k, 's32')}${img(k, 's16')}</div>
+            <div class="strip light">${img(k, 's64')}${img(k, 's32')}${img(k, 's16')}</div>
+          </div>
+          <div class="taskbar"><span class="dot"></span>${img(k, 's24')}<span>Voxwild</span><span class="dot"></span></div>
+        </section>`).join('');
+    </script>
+  </body>
+</html>

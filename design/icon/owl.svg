@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6d5cff"/>
+      <stop offset="1" stop-color="#2c2380"/>
+    </linearGradient>
+    <clipPath id="tile"><rect width="1024" height="1024" rx="228"/></clipPath>
+  </defs>
+  <g clip-path="url(#tile)">
+    <rect width="1024" height="1024" fill="url(#bg)"/>
+    <!-- body with ear tufts -->
+    <path fill="#f4efe6" d="M262 330 L250 180 L380 270 Q512 230 644 270 L774 180 L762 330 Q800 420 790 560 Q780 820 512 880 Q244 820 234 560 Q224 420 262 330 Z"/>
+    <!-- face discs -->
+    <circle cx="410" cy="470" r="118" fill="#fff"/>
+    <circle cx="614" cy="470" r="118" fill="#fff"/>
+    <circle cx="410" cy="470" r="118" fill="none" stroke="#d9d2ff" stroke-width="14"/>
+    <circle cx="614" cy="470" r="118" fill="none" stroke="#d9d2ff" stroke-width="14"/>
+    <!-- eyes -->
+    <circle cx="420" cy="478" r="58" fill="#1d1846"/>
+    <circle cx="604" cy="478" r="58" fill="#1d1846"/>
+    <circle cx="438" cy="458" r="17" fill="#fff"/>
+    <circle cx="622" cy="458" r="17" fill="#fff"/>
+    <!-- beak -->
+    <path fill="#f5b44a" d="M512 560 L548 606 L512 660 L476 606 Z"/>
+    <!-- chest as waveform -->
+    <g fill="#7c6cff">
+      <rect x="378" y="716" width="30" height="56" rx="15"/>
+      <rect x="426" y="690" width="30" height="108" rx="15"/>
+      <rect x="474" y="704" width="30" height="80" rx="15"/>
+      <rect x="522" y="680" width="30" height="128" rx="15"/>
+      <rect x="570" y="700" width="30" height="88" rx="15"/>
+      <rect x="618" y="718" width="30" height="52" rx="15"/>
+    </g>
+    <!-- feet -->
+    <g fill="#f5b44a"><rect x="430" y="866" width="60" height="30" rx="15"/><rect x="534" y="866" width="60" height="30" rx="15"/></g>
+  </g>
+</svg>
