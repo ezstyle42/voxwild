@@ -104,11 +104,11 @@ export async function formatTranscript(item, tpl) {
     text
       .replaceAll('{{titel}}', meeting.title || item.title || 'Vergadering')
       .replaceAll('{{datum}}', meeting.date || today)
-      .replaceAll('{{aanwezigen}}', meeting.attendees || 'n.n.b.');
+      .replaceAll('{{aanwezigen}}', meeting.attendees?.trim() || '<namen afgeleid uit het gesprek, zie de regels hieronder>');
 
   let user = '';
   if (tpl.meeting) {
-    user += `Titel: ${meeting.title || item.title || 'Vergadering'}\nDatum: ${meeting.date || today}\nAanwezigen: ${meeting.attendees || 'niet opgegeven'}\n`;
+    user += `Titel: ${meeting.title || item.title || 'Vergadering'}\nDatum: ${meeting.date || today}\nAanwezigen: ${meeting.attendees?.trim() || 'niet opgegeven — leid ze af uit het gesprek'}\n`;
     user += meeting.agenda?.trim() ? `\nAgenda:\n${meeting.agenda.trim()}\n` : '\nAgenda: niet meegegeven — leid de agendapunten af uit het gesprek.\n';
   }
   if (item.instructions?.trim()) user += `\nExtra instructies: ${item.instructions.trim()}\n`;

@@ -1,5 +1,5 @@
 import { platform } from './platform.js';
-import { DEFAULT_TEMPLATES } from './templates.js';
+import { DEFAULT_TEMPLATES, PREVIOUS_PROMPTS } from './templates.js';
 import { DEFAULT_BASE_URL } from '../shared/mistral-api.js';
 
 export const DEFAULT_SETTINGS = {
@@ -44,6 +44,11 @@ export async function loadSettings() {
   // Make sure built-in templates exist even if an older settings file lacks them.
   const ids = new Set((current.templates || []).map((t) => t.id));
   current.templates = [...(current.templates || []), ...DEFAULT_TEMPLATES.filter((t) => !ids.has(t.id))];
+  // Upgrade built-in prompts the user never edited to the current default text.
+  current.templates = current.templates.map((t) => {
+    const def = DEFAULT_TEMPLATES.find((d) => d.id === t.id);
+    return def && (PREVIOUS_PROMPTS[t.id] || []).includes(t.prompt) ? { ...t, prompt: def.prompt } : t;
+  });
   return current;
 }
 
