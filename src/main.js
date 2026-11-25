@@ -61,7 +61,7 @@ function update(item, patch) {
 
 // ---------------------------------------------------------------- list
 const STATUS = {
-  decoding: ['busy', 'Bestand inlezen…'],
+  decoding: ['busy', 'Bestand inlezen'],
   recording: ['rec', 'Opname loopt'],
   transcribing: ['busy', 'Transcriberen…'],
   formatting: ['busy', 'Opmaak genereren…'],
@@ -404,24 +404,28 @@ $('fileInput').addEventListener('change', (e) => { addFiles([...e.target.files])
 document.addEventListener('drop', (e) => addFiles([...(e.dataTransfer?.files || [])]));
 
 function addFiles(files) {
-  const audio = files.filter((f) => /^(audio|video)\//.test(f.type) || /\.(mp3|wav|m4a|ogg|oga|flac|opus|webm|aac|mp4)$/i.test(f.name));
-  if (!audio.length) return files.length && toast('Geen ondersteund audiobestand gevonden.', true);
+  const audio = files.filter((f) => /^(audio|video)\//.test(f.type) || /\.(mp3|wav|m4a|ogg|oga|flac|opus|webm|aac|mp4|m4v|mov)$/i.test(f.name));
+  if (!audio.length) return files.length && toast('Geen ondersteund audio- of videobestand gevonden.', true);
   if (!requireKey()) return;
   for (const file of audio) {
-    const item = newItem({ title: file.name.replace(/\.[^.]+$/, ''), fileName: file.name, source: 'upload', status: 'decoding' });
+    const isVideo = /^video\//.test(file.type) || /\.(mp4|m4v|mov)$/i.test(file.name);
+    const item = newItem({ title: file.name.replace(/\.[^.]+$/, ''), fileName: file.name, source: isVideo ? 'video' : 'upload', status: 'decoding' });
     audioUrlById.set(item.id, URL.createObjectURL(file));
     state.selectedId = item.id;
     renderAll();
     loadAudio();
     enqueue(async () => {
       try {
-        const pcm = await decodeFile(file);
+        update(item, { progress: 0, progressText: isVideo ? '— audio uit de video halen' : '' });
+        const pcm = await decodeFile(file, (f) => update(item, { progress: f }));
+        if (!pcm.length) throw new Error('Geen audio gevonden in dit bestand.');
         pcmById.set(item.id, pcm);
-        update(item, { duration: pcm.length / SAMPLE_RATE });
+        update(item, { duration: pcm.length / SAMPLE_RATE, progress: null, progressText: '' });
         await runTranscription(item);
       } catch (e) {
         console.error(e);
-        update(item, { status: 'error', error: 'Dit bestand kon niet worden ingelezen. Probeer MP3, WAV, M4A, OGG of FLAC.' });
+        const detail = /^(Geen|Deze|Dit|Alleen|MP4|Onbekende)/.test(e?.message || '') ? e.message : 'Probeer MP3, WAV, M4A, OGG, FLAC of MP4.';
+        update(item, { status: 'error', progress: null, error: `Dit bestand kon niet worden ingelezen. ${detail}` });
       }
     });
   }

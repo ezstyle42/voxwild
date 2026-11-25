@@ -7,6 +7,7 @@ Spraak-naar-tekst en het opmaken lopen via de API van **Mistral**: Voxtral voor 
 ## Functies
 
 - **Uploaden**: sleep MP3, WAV, M4A, OGG, FLAC of WEBM in het venster, of klik om te bladeren. Lange bestanden worden automatisch in delen verwerkt.
+- **Video-opnames (bijv. Teams)**: MP4-, M4V- en MOV-bestanden worden geaccepteerd. Voxwild leest alleen het audiospoor (AAC) uit het bestand; het beeld wordt overgeslagen en niet in het geheugen geladen. Een video-opname van een uur is zo in ongeveer 15 seconden klaar voor transcriptie. Gewone en gefragmenteerde MP4's worden allebei ondersteund.
 - **Live opnemen**: neem met de microfoon op. De tekst verschijnt per fragment terwijl je opneemt. Pauzeren en hervatten kan.
 - **Letterlijk 1:1-transcript** met tijdstempels en sprekerherkenning. Klik op een sprekernaam om die te wijzigen. Klik op een tijdstempel om de audio vanaf dat punt af te spelen. Je kunt de tekst direct corrigeren.
 - **Opmaaksjablonen**:

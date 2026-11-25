@@ -1,10 +1,28 @@
 // Audio helpers: decode any file to 16 kHz mono PCM, cut it in chunks, encode
 // chunks as WAV for Voxtral, and capture live microphone audio as PCM.
 
-export const SAMPLE_RATE = 16000;
+import { extractMp4Audio, isMp4 } from './mp4.js';
 
-/** Decode an audio file (mp3/wav/m4a/ogg/flac/webm…) to mono Float32 at 16 kHz. */
-export async function decodeFile(file) {
+export const SAMPLE_RATE = 16000;
+const WHOLE_FILE_LIMIT = 300 * 1024 * 1024; // beyond this, never load a file in one go
+
+/**
+ * Decode an audio or video file to mono Float32 at 16 kHz.
+ * MP4/M4A/MOV (e.g. Teams recordings): only the audio track is read; video is skipped.
+ * Other formats (mp3/wav/ogg/flac/webm…): decoded as a whole.
+ */
+export async function decodeFile(file, onProgress) {
+  if (await isMp4(file)) {
+    try {
+      return await extractMp4Audio(file, SAMPLE_RATE, onProgress);
+    } catch (e) {
+      console.warn('MP4-audio-extractie mislukt, val terug op volledige decodering:', e);
+      if (file.size > WHOLE_FILE_LIMIT) throw e;
+    }
+  }
+  if (file.size > WHOLE_FILE_LIMIT) {
+    throw new Error('Dit bestand is te groot om in één keer te verwerken. Gebruik MP4/M4A of splits het bestand.');
+  }
   const buf = await file.arrayBuffer();
   const ctx = new AudioContext({ sampleRate: SAMPLE_RATE });
   try {
