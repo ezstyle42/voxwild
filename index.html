@@ -19,7 +19,15 @@
       <!-- Links: bronnen -->
       <aside class="col side">
         <div class="label">Live opname</div>
-        <div class="rec-card idle" id="recCard">
+        <div class="rec-card idle locked" id="recCard">
+          <label class="consent" id="consent">
+            <input type="checkbox" id="consentCheck" />
+            <span class="consent-box" aria-hidden="true"></span>
+            <span class="consent-text">
+              <b>Iedereen in de ruimte is akkoord met audio opname</b>
+              <small id="consentNote">Verplicht — vink aan voordat je gaat opnemen</small>
+            </span>
+          </label>
           <div class="rec-top">
             <button class="rec-btn idle" id="btnRec" aria-label="Opname starten" title="Opname starten"><span></span></button>
             <div>

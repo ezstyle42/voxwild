@@ -28,6 +28,36 @@ select.input { cursor: pointer; }
 .rec-meta .link:hover { color: var(--ink); }
 .rec-meta .mic { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 170px; }
 
+/* Recording consent */
+.consent {
+  position: relative; display: flex; gap: 10px; align-items: flex-start; cursor: pointer;
+  margin: -4px -4px 14px; padding: 11px 12px; border-radius: 10px;
+  background: rgba(242, 183, 102, .12); border: 1.5px solid #f2b766; color: #ffd9a3;
+  transition: background .15s, border-color .15s;
+}
+.consent:hover { background: rgba(242, 183, 102, .18); }
+.consent input { position: absolute; opacity: 0; pointer-events: none; }
+.consent-box {
+  flex: none; width: 20px; height: 20px; margin-top: 1px; border-radius: 5px;
+  border: 2px solid #f2b766; background: transparent; display: grid; place-items: center;
+}
+.consent input:checked + .consent-box { background: var(--ok); border-color: var(--ok); }
+.consent input:checked + .consent-box::after { content: "✓"; color: #0b0c10; font-weight: 800; font-size: 13px; line-height: 1; }
+.consent input:focus-visible + .consent-box { outline: 2px solid var(--accent); outline-offset: 2px; }
+.consent-text b { display: block; font-size: 13px; line-height: 1.35; color: #fff1dc; }
+.consent-text small { display: block; margin-top: 3px; font-size: 11.5px; color: #e9b979; }
+.consent.ok { background: rgba(62, 207, 142, .1); border-color: rgba(62, 207, 142, .7); }
+.consent.ok .consent-text b { color: #d6f7e7; }
+.consent.ok .consent-text small { color: #7fdcb1; }
+.consent.fixed { cursor: default; }
+.consent.nudge { animation: nudge .45s ease; border-color: #ff5a5f; background: rgba(255, 90, 95, .16); }
+@keyframes nudge { 20%, 60% { transform: translateX(-5px); } 40%, 80% { transform: translateX(5px); } }
+
+.rec-card.locked .rec-btn { background: #3a3f4a; box-shadow: none; cursor: not-allowed; }
+.rec-card.locked .rec-btn span { background: #6b7180; }
+.rec-card.locked .live { color: #e9b979; }
+#emptyRec.locked { opacity: .55; }
+
 /* Drop zone */
 .drop { cursor: pointer; transition: border-color .15s, background .15s; }
 .drop:hover, .drop.over { border-color: var(--accent); background: var(--accent-soft); }

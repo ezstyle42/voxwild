@@ -138,6 +138,7 @@ function renderDoc() {
     it.duration ? fmtTime(it.duration) : null,
     speakers ? `${speakers} spreker${speakers > 1 ? 's' : ''}` : null,
     lang || null,
+    it.consent ? `✓ toestemming bevestigd om ${new Date(it.consent.confirmedAt).toLocaleTimeString('nl-NL', { hour: '2-digit', minute: '2-digit' })}` : null,
   ].filter(Boolean).join(' · ');
 
   // status
@@ -463,10 +464,47 @@ function setRecUi(mode) {
   $('btnPause').hidden = mode === 'idle';
   $('btnPause').textContent = mode === 'paused' ? 'Hervatten' : 'Pauzeren';
   $('emptyRec').textContent = mode === 'idle' ? '● Opname starten' : '■ Opname stoppen';
+  renderConsent();
 }
+
+// ---------------------------------------------------------------- recording consent
+// Recording is only possible after explicit consent. It is confirmed per recording:
+// locked while recording, reset after stopping, and stored with the transcript.
+const CONSENT_TEXT = 'Iedereen in de ruimte is akkoord met audio opname';
+
+function renderConsent() {
+  const checked = $('consentCheck').checked;
+  const recording = Boolean(state.recorder);
+  const locked = !checked && !recording;
+  $('recCard').classList.toggle('locked', locked);
+  $('emptyRec').classList.toggle('locked', locked);
+  $('consent').classList.toggle('ok', checked);
+  $('consent').classList.toggle('fixed', recording);
+  $('consentCheck').disabled = recording;
+  if (!recording) {
+    $('recState').textContent = checked ? 'KLAAR OM OP TE NEMEN' : 'TOESTEMMING VEREIST';
+    $('consentNote').textContent = checked ? 'Bevestigd — je kunt nu opnemen' : 'Verplicht — vink aan voordat je gaat opnemen';
+    $('btnRec').title = checked ? 'Opname starten' : 'Bevestig eerst de toestemming hierboven';
+    $('btnRec').setAttribute('aria-label', $('btnRec').title);
+  }
+}
+
+function nudgeConsent() {
+  const c = $('consent');
+  c.classList.remove('nudge');
+  void c.offsetWidth; // restart animation
+  c.classList.add('nudge');
+  setTimeout(() => c.classList.remove('nudge'), 600);
+  $('consentCheck').focus();
+  toast('Vink eerst aan dat iedereen in de ruimte akkoord is met de audio-opname.', true);
+}
+
+$('consentCheck').addEventListener('change', renderConsent);
+renderConsent();
 
 async function toggleRecording() {
   if (state.recorder) return stopRecording();
+  if (!$('consentCheck').checked) return nudgeConsent();
   if (!requireKey()) return;
   const s = settings();
   const when = new Date();
@@ -474,6 +512,7 @@ async function toggleRecording() {
     title: 'Opname ' + when.toLocaleString('nl-NL', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }),
     source: 'recording',
     status: 'recording',
+    consent: { text: CONSENT_TEXT, confirmedAt: when.toISOString() },
   });
   const labeler = speakerLabeler();
   let chunkQueue = Promise.resolve();
@@ -510,6 +549,7 @@ async function toggleRecording() {
   state.selectedId = item.id;
   $('micLabel').textContent = '🎙 ' + rec.label;
   setRecUi('rec');
+  $('consentNote').textContent = `Bevestigd om ${when.toLocaleTimeString('nl-NL', { hour: '2-digit', minute: '2-digit' })} — geldt voor deze opname`;
   setView('verbatim');
   renderAll();
   meter();
@@ -527,6 +567,7 @@ async function stopRecording() {
   cancelAnimationFrame(meterRaf);
   clearInterval(clockTimer);
   idleWave();
+  $('consentCheck').checked = false; // a new recording needs new consent
   setRecUi('idle');
   const pcm = await rec.stop();
   $('recTime').textContent = '00:00';
