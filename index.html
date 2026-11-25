@@ -132,6 +132,25 @@
     </div>
 
     <div class="overlay" id="settingsOverlay" hidden></div>
+    <div class="overlay" id="uploadConsentOverlay" hidden>
+      <div class="consent-dialog" role="dialog" aria-modal="true" aria-labelledby="ucTitle">
+        <h2 id="ucTitle">Toestemming voor deze opname</h2>
+        <p class="intro">Je gaat de volgende opname<span id="ucPlural" hidden>n</span> laten transcriberen:</p>
+        <ul class="uc-files" id="ucFiles"></ul>
+        <label class="consent" id="ucConsent">
+          <input type="checkbox" id="ucCheck" />
+          <span class="consent-box" aria-hidden="true"></span>
+          <span class="consent-text">
+            <b>Iedereen die in deze opname te horen is, is akkoord met audio opname en transcriptie</b>
+            <small id="ucNote">Verplicht — vink aan om door te gaan</small>
+          </span>
+        </label>
+        <div class="uc-actions">
+          <button class="btn" id="ucCancel">Annuleren</button>
+          <button class="btn primary" id="ucOk" disabled>Uploaden en transcriberen</button>
+        </div>
+      </div>
+    </div>
     <div class="toast" id="toast" hidden></div>
 
     <script type="module" src="./src/main.js"></script>

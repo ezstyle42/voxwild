@@ -404,13 +404,58 @@ $('fileInput').addEventListener('change', (e) => { addFiles([...e.target.files])
 ['dragleave', 'drop'].forEach((ev) => document.addEventListener(ev, (e) => { e.preventDefault(); if (ev === 'drop' || e.target === document.documentElement) $('drop').classList.remove('over'); }));
 document.addEventListener('drop', (e) => addFiles([...(e.dataTransfer?.files || [])]));
 
-function addFiles(files) {
+// ---------------------------------------------------------------- upload consent
+// Recordings made outside Voxwild need the same explicit consent before upload.
+const UPLOAD_CONSENT_TEXT = 'Iedereen die in deze opname te horen is, is akkoord met audio opname en transcriptie';
+const fmtSize = (b) => (b >= 1073741824 ? (b / 1073741824).toFixed(1).replace('.', ',') + ' GB' : Math.max(1, Math.round(b / 1048576)) + ' MB');
+
+function confirmUploadConsent(files) {
+  const ov = $('uploadConsentOverlay');
+  const check = $('ucCheck');
+  $('ucFiles').innerHTML = files.map((f) => `<li><span>${esc(f.name)}</span><small>${fmtSize(f.size)}</small></li>`).join('');
+  $('ucPlural').hidden = files.length < 2;
+  check.checked = false;
+  const sync = () => {
+    $('ucOk').disabled = !check.checked;
+    $('ucConsent').classList.toggle('ok', check.checked);
+    $('ucNote').textContent = check.checked ? 'Bevestigd' : 'Verplicht — vink aan om door te gaan';
+  };
+  sync();
+  ov.hidden = false;
+  setTimeout(() => check.focus(), 0);
+  return new Promise((resolve) => {
+    const done = (ok) => {
+      ov.hidden = true;
+      check.removeEventListener('change', sync);
+      $('ucOk').removeEventListener('click', onOk);
+      $('ucCancel').removeEventListener('click', onCancel);
+      document.removeEventListener('keydown', onKey, true);
+      resolve(ok ? new Date() : null);
+    };
+    const onOk = () => check.checked && done(true);
+    const onCancel = () => done(false);
+    const onKey = (e) => {
+      if (e.key === 'Escape') { e.stopPropagation(); done(false); }
+      if (e.key === 'Enter' && check.checked) { e.preventDefault(); done(true); }
+    };
+    check.addEventListener('change', sync);
+    $('ucOk').addEventListener('click', onOk);
+    $('ucCancel').addEventListener('click', onCancel);
+    document.addEventListener('keydown', onKey, true);
+  });
+}
+
+async function addFiles(files) {
   const audio = files.filter((f) => /^(audio|video)\//.test(f.type) || /\.(mp3|wav|m4a|ogg|oga|flac|opus|webm|aac|mp4|m4v|mov)$/i.test(f.name));
   if (!audio.length) return files.length && toast('Geen ondersteund audio- of videobestand gevonden.', true);
   if (!requireKey()) return;
+  if (!$('uploadConsentOverlay').hidden) return; // a confirmation is already open
+  const consentAt = await confirmUploadConsent(audio);
+  if (!consentAt) return toast('Upload geannuleerd — er is geen toestemming bevestigd.');
+  const consent = { text: UPLOAD_CONSENT_TEXT, confirmedAt: consentAt.toISOString(), scope: 'upload' };
   for (const file of audio) {
     const isVideo = /^video\//.test(file.type) || /\.(mp4|m4v|mov)$/i.test(file.name);
-    const item = newItem({ title: file.name.replace(/\.[^.]+$/, ''), fileName: file.name, source: isVideo ? 'video' : 'upload', status: 'decoding' });
+    const item = newItem({ title: file.name.replace(/\.[^.]+$/, ''), fileName: file.name, source: isVideo ? 'video' : 'upload', status: 'decoding', consent });
     audioUrlById.set(item.id, URL.createObjectURL(file));
     state.selectedId = item.id;
     renderAll();
@@ -512,7 +557,7 @@ async function toggleRecording() {
     title: 'Opname ' + when.toLocaleString('nl-NL', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }),
     source: 'recording',
     status: 'recording',
-    consent: { text: CONSENT_TEXT, confirmedAt: when.toISOString() },
+    consent: { text: CONSENT_TEXT, confirmedAt: when.toISOString(), scope: 'recording' },
   });
   const labeler = speakerLabeler();
   let chunkQueue = Promise.resolve();
