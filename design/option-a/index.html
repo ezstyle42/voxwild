@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Transcribe · Option A</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand"><div class="brand-mark">T</div>Transcribe</div>
+      <nav>
+        <a href="#" class="active">New transcript</a>
+        <a href="#">History</a>
+        <a href="#">Formats</a>
+      </nav>
+      <div class="avatar">AV</div>
+    </header>
+
+    <main class="page">
+      <h1>New transcript</h1>
+      <p class="lead">Add audio, choose how it should come out, and start.</p>
+
+      <!-- Step 1: Source -->
+      <section class="step" id="source">
+        <div class="step-head">
+          <div class="step-num">1</div>
+          <h2>Audio source</h2>
+          <span class="hint">MP3, WAV, M4A, OGG · up to 2 GB</span>
+        </div>
+
+        <div class="segmented">
+          <button class="on" data-tab="upload">Upload file</button>
+          <button data-tab="record">Record live</button>
+        </div>
+
+        <div class="upload">
+          <div class="dropzone">
+            <div class="icon">↑</div>
+            <strong>Drop audio files here</strong>
+            <span>or <span class="link">browse your computer</span></span>
+          </div>
+          <div class="file-row">
+            <span class="badge">MP3</span>
+            <span class="grow"><strong>team-sync-2026-11-24.mp3</strong></span>
+            <span class="meta">42:18 · 38.6 MB</span>
+            <span class="x">✕</span>
+          </div>
+        </div>
+
+        <div class="recorder">
+          <button class="rec-btn" aria-label="Start recording"></button>
+          <div class="rec-time">00:00</div>
+          <div class="wave" id="wave"></div>
+          <div class="mic-select">Microphone: MacBook Pro Microphone ▾</div>
+        </div>
+      </section>
+
+      <!-- Step 2: Output -->
+      <section class="step">
+        <div class="step-head">
+          <div class="step-num">2</div>
+          <h2>Output</h2>
+        </div>
+
+        <div class="modes">
+          <div class="mode" data-mode="verbatim">
+            <div class="radio"></div>
+            <h3>Verbatim (1:1)</h3>
+            <p>Every word exactly as spoken, including fillers and repeats.</p>
+          </div>
+          <div class="mode on" data-mode="format">
+            <div class="radio"></div>
+            <h3>Formatted</h3>
+            <p>Restructured into a template you choose.</p>
+          </div>
+        </div>
+
+        <div class="format-fields">
+          <div class="field">
+            <label>Format</label>
+            <div class="select">Meeting minutes <span>▾</span></div>
+          </div>
+          <div class="field">
+            <label>Language</label>
+            <div class="select">Auto-detect <span>▾</span></div>
+          </div>
+          <div class="field wide">
+            <label>Extra instructions (optional)</label>
+            <div class="textarea">e.g. List action items with owner and deadline at the end.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Step 3: Options -->
+      <section class="step">
+        <div class="step-head">
+          <div class="step-num">3</div>
+          <h2>Options</h2>
+        </div>
+        <div class="toggles">
+          <div class="toggle"><span class="switch on"></span>Identify speakers</div>
+          <div class="toggle"><span class="switch on"></span>Timestamps</div>
+          <div class="toggle"><span class="switch"></span>Remove filler words</div>
+          <div class="toggle"><span class="switch"></span>Also keep verbatim copy</div>
+        </div>
+      </section>
+
+      <div class="action">
+        <span class="est">Estimated time: ~3 min</span>
+        <button class="btn-primary">Start transcription →</button>
+      </div>
+    </main>
+
+    <script>
+      // Interface-only interactions
+      const source = document.getElementById('source');
+      source.querySelectorAll('.segmented button').forEach((b) =>
+        b.addEventListener('click', () => {
+          source.querySelectorAll('.segmented button').forEach((x) => x.classList.toggle('on', x === b));
+          source.classList.toggle('show-record', b.dataset.tab === 'record');
+        })
+      );
+      document.querySelectorAll('.mode').forEach((m) =>
+        m.addEventListener('click', () => {
+          document.querySelectorAll('.mode').forEach((x) => x.classList.toggle('on', x === m));
+          document.querySelector('.format-fields').style.display = m.dataset.mode === 'format' ? '' : 'none';
+        })
+      );
+      document.querySelectorAll('.switch').forEach((s) => s.addEventListener('click', () => s.classList.toggle('on')));
+      const wave = document.getElementById('wave');
+      for (let i = 0; i < 48; i++) {
+        const bar = document.createElement('i');
+        bar.style.height = 6 + Math.abs(Math.sin(i * 0.7)) * 28 + 'px';
+        wave.appendChild(bar);
+      }
+    </script>
+  </body>
+</html>

@@ -1,18 +1,131 @@
 <!doctype html>
-<html lang="en">
+<html lang="nl">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>New project</title>
-    <link rel="stylesheet" href="/style.css" />
+    <title>Voxwild</title>
   </head>
   <body>
-    <main>
-      <p>
-        This is a blank page.<br />
-        Use the chat to start designing the page.
-      </p>
-    </main>
-    <script src="/main.js"></script>
+    <header class="bar">
+      <div class="logo"><i></i>Voxwild</div>
+      <div class="crumbs">Werkruimte / <b id="crumb">Nieuw transcript</b></div>
+      <div class="spacer"></div>
+      <span class="mode-badge" id="modeBadge" hidden>Browservoorbeeld</span>
+      <button class="btn icon" id="btnSettings">⚙ Instellingen</button>
+      <button class="btn primary" id="btnExport">Exporteren</button>
+    </header>
+
+    <div class="main">
+      <!-- Links: bronnen -->
+      <aside class="col side">
+        <div class="label">Live opname</div>
+        <div class="rec-card idle" id="recCard">
+          <div class="rec-top">
+            <button class="rec-btn idle" id="btnRec" aria-label="Opname starten" title="Opname starten"><span></span></button>
+            <div>
+              <div class="live" id="recState">KLAAR OM OP TE NEMEN</div>
+              <div class="rec-time" id="recTime">00:00</div>
+            </div>
+          </div>
+          <div class="wave" id="wave"></div>
+          <div class="rec-meta">
+            <span class="mic" id="micLabel">🎙 Standaardmicrofoon</span>
+            <button class="link" id="btnPause" hidden>Pauzeren</button>
+          </div>
+        </div>
+
+        <div class="label">Uploaden</div>
+        <div class="drop" id="drop" role="button" tabindex="0">
+          <b>Sleep audiobestanden hierheen</b>
+          of klik om te bladeren<br />MP3 · WAV · M4A · OGG · FLAC
+        </div>
+        <input type="file" id="fileInput" accept="audio/*,video/mp4,video/webm,.m4a,.mp3,.wav,.ogg,.flac,.opus,.webm" multiple hidden />
+
+        <div class="label">Bronnen</div>
+        <div class="files" id="files"></div>
+      </aside>
+
+      <!-- Midden: transcript -->
+      <section class="col center" id="center">
+        <div class="tabs">
+          <div class="tab on" data-view="verbatim">Letterlijk 1:1</div>
+          <div class="tab" data-view="formatted">Opgemaakt · <span id="tabTplName">Notulen</span></div>
+          <div class="spacer"></div>
+          <div class="tools"><button class="btn" id="btnCopy">Kopiëren</button></div>
+        </div>
+
+        <div class="doc" id="doc">
+          <div class="empty" id="emptyState">
+            <div>
+              <div class="big">🎙</div>
+              <h2>Begin met een opname of bestand</h2>
+              <p>Neem een vergadering live op of upload een audiobestand. Voxwild maakt er een letterlijk transcript van, en desgewenst notulen met besluiten en actiepunten.</p>
+              <div class="row-btns">
+                <button class="btn primary" id="emptyRec">● Opname starten</button>
+                <button class="btn" id="emptyUpload">Bestand kiezen</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="docContent" hidden>
+            <input class="doc-title" id="docTitle" spellcheck="false" />
+            <div class="sub" id="docSub"></div>
+            <div id="status"></div>
+            <div class="verbatim" id="verbatim"></div>
+            <div class="formatted" id="formatted"></div>
+          </div>
+        </div>
+
+        <div class="player off" id="player">
+          <button class="play" id="btnPlay" aria-label="Afspelen">▶</button>
+          <span class="t" id="tCur">00:00</span>
+          <div class="track" id="track"><i id="trackFill" style="width: 0%"></i></div>
+          <span class="t" id="tDur">00:00</span>
+          <button class="btn" id="btnRate">1×</button>
+          <audio id="audio" hidden></audio>
+        </div>
+      </section>
+
+      <!-- Rechts: uitvoer -->
+      <aside class="col side">
+        <div class="label">Opmaaksjabloon</div>
+        <select class="input" id="tplSelect"></select>
+        <div class="tpl-desc" id="tplDesc"></div>
+
+        <div id="meetingFields">
+          <div class="label">Vergadering</div>
+          <label class="field"><span>Titel</span><input class="input" id="mTitle" placeholder="bijv. Teamoverleg" /></label>
+          <label class="field"><span>Datum</span><input class="input" id="mDate" placeholder="bijv. 25 november 2026" /></label>
+          <label class="field"><span>Aanwezigen</span><input class="input" id="mAttendees" placeholder="Namen, gescheiden door komma's" /></label>
+          <label class="field"><span>Agenda (optioneel)</span><textarea class="input" id="mAgenda" rows="4" placeholder="1. Opening&#10;2. Notulen vorige vergadering&#10;3. …&#10;4. Rondvraag"></textarea></label>
+        </div>
+
+        <div class="label">Extra instructies</div>
+        <textarea class="input" id="instructions" rows="2" placeholder="Optioneel, bijv. 'Noem bedragen altijd in euro's'"></textarea>
+
+        <div class="label">Gesproken taal</div>
+        <select class="input" id="langSelect"></select>
+
+        <div class="label">Details</div>
+        <div class="row">Sprekerherkenning <span class="sw" id="swDiarize"></span></div>
+        <div class="row">Tijdstempels <span class="sw" id="swTimestamps"></span></div>
+
+        <div class="actions">
+          <button class="btn primary block" id="btnFormat">Opmaak genereren</button>
+          <button class="btn block" id="btnRetranscribe">Opnieuw transcriberen</button>
+        </div>
+
+        <div class="label">Exporteren als</div>
+        <div class="export" id="exportBtns">
+          <button class="btn" data-kind="docx">DOCX</button><button class="btn" data-kind="txt">TXT</button><button class="btn" data-kind="srt">SRT</button>
+          <button class="btn" data-kind="pdf">PDF</button><button class="btn" data-kind="md">MD</button><button class="btn" data-kind="json">JSON</button>
+        </div>
+      </aside>
+    </div>
+
+    <div class="overlay" id="settingsOverlay" hidden></div>
+    <div class="toast" id="toast" hidden></div>
+
+    <script type="module" src="./src/main.js"></script>
   </body>
 </html>

@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Transcribe · Option C</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Sidebar -->
+    <nav class="nav">
+      <div class="logo"><span></span>Transcribe</div>
+      <a href="#" class="on">Queue <em>7</em></a>
+      <a href="#">Completed</a>
+      <a href="#">Recordings</a>
+      <div class="sec">Library</div>
+      <a href="#">Format templates</a>
+      <a href="#">Vocabulary</a>
+      <a href="#">Team</a>
+      <div class="usage">
+        Audio hours this month<br /><b style="color:#fff">32 / 50 h</b>
+        <div class="meter"><i></i></div>
+      </div>
+    </nav>
+
+    <!-- Main: job queue -->
+    <main class="main">
+      <div class="head">
+        <h1>Queue</h1>
+        <button class="btn"><span class="dot"></span>Record</button>
+        <button class="btn primary">＋ Upload audio</button>
+      </div>
+
+      <div class="filters">
+        <span class="chip on">All</span>
+        <span class="chip">Processing</span>
+        <span class="chip">Queued</span>
+        <span class="chip">Done</span>
+        <span class="chip">Mine</span>
+        <div class="search">Search transcripts…</div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>File</th><th>Source</th><th>Output</th><th>Language</th><th>Status</th><th>Added</th></tr>
+          </thead>
+          <tbody>
+            <tr class="sel">
+              <td class="fname">client-interview-nov25.m4a<small>48:12 · 44 MB</small></td>
+              <td><span class="tag">Upload</span></td>
+              <td><span class="tag fmt">Interview Q&amp;A</span></td>
+              <td>NL → EN</td>
+              <td><span class="status run">Transcribing</span><div class="prog"><i style="width:62%"></i></div></td>
+              <td>2 min ago</td>
+            </tr>
+            <tr>
+              <td class="fname">Live recording #14<small>22:05 · recorded</small></td>
+              <td><span class="tag">Recording</span></td>
+              <td><span class="tag v">Verbatim 1:1</span></td>
+              <td>Dutch</td>
+              <td><span class="status run">Transcribing</span><div class="prog"><i style="width:28%"></i></div></td>
+              <td>6 min ago</td>
+            </tr>
+            <tr>
+              <td class="fname">board-meeting-q4.mp3<small>1:42:10 · 96 MB</small></td>
+              <td><span class="tag">Upload</span></td>
+              <td><span class="tag fmt">Meeting minutes</span></td>
+              <td>Auto</td>
+              <td><span class="status queue">Queued</span></td>
+              <td>12 min ago</td>
+            </tr>
+            <tr>
+              <td class="fname">product-demo-voiceover.wav<small>06:40 · 68 MB</small></td>
+              <td><span class="tag">Upload</span></td>
+              <td><span class="tag fmt">SRT subtitles</span></td>
+              <td>English</td>
+              <td><span class="status queue">Queued</span></td>
+              <td>14 min ago</td>
+            </tr>
+            <tr>
+              <td class="fname">site-visit-notes.m4a<small>07:31 · 7 MB</small></td>
+              <td><span class="tag">Upload</span></td>
+              <td><span class="tag v">Verbatim 1:1</span></td>
+              <td>Dutch</td>
+              <td><span class="status done">Done</span></td>
+              <td>1 h ago</td>
+            </tr>
+            <tr>
+              <td class="fname">kickoff-call.wav<small>58:02 · 410 MB</small></td>
+              <td><span class="tag">Upload</span></td>
+              <td><span class="tag fmt">Summary + actions</span></td>
+              <td>English</td>
+              <td><span class="status done">Done</span></td>
+              <td>Yesterday</td>
+            </tr>
+            <tr>
+              <td class="fname">Live recording #13<small>11:48 · recorded</small></td>
+              <td><span class="tag">Recording</span></td>
+              <td><span class="tag fmt">Memo</span></td>
+              <td>Dutch</td>
+              <td><span class="status done">Done</span></td>
+              <td>Yesterday</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="dock">
+        <div class="rb"><i></i></div>
+        <div>
+          <div class="lbl">Recording · Built-in mic</div>
+          <div class="t">03:26</div>
+        </div>
+        <div class="wave" id="wave"></div>
+        <button class="btn">Pause</button>
+        <button class="btn">Stop &amp; queue</button>
+      </div>
+    </main>
+
+    <!-- Right panel: new job -->
+    <aside class="panel">
+      <div class="panel-head">
+        <h2>New transcription job</h2>
+        <p>Settings apply to every file you add.</p>
+      </div>
+      <div class="panel-body">
+        <div class="drop"><b>Drop audio files or click to browse</b>MP3 · WAV · M4A · OGG · FLAC · up to 2 GB each</div>
+
+        <div class="h">Output</div>
+        <div class="seg2" id="mode">
+          <div data-m="v">Verbatim 1:1</div>
+          <div class="on" data-m="f">Specified format</div>
+        </div>
+
+        <div class="h">Format template <a href="#">Manage</a></div>
+        <div class="templates" id="tpls">
+          <div class="tpl on"><b>Meeting minutes</b><span>Agenda, decisions, actions</span></div>
+          <div class="tpl"><b>Interview Q&amp;A</b><span>Question / answer pairs</span></div>
+          <div class="tpl"><b>Summary + actions</b><span>Short recap, to-dos</span></div>
+          <div class="tpl"><b>SRT subtitles</b><span>Timed captions</span></div>
+          <div class="tpl"><b>Memo</b><span>Clean prose</span></div>
+          <div class="tpl"><b>＋ Custom</b><span>Write your own</span></div>
+        </div>
+
+        <div class="h">Language</div>
+        <div class="grid2">
+          <div class="dd">Spoken: Auto <span>▾</span></div>
+          <div class="dd">Output: Same <span>▾</span></div>
+        </div>
+
+        <div class="h">Options</div>
+        <div class="checks">
+          <label><input type="checkbox" checked /> Speaker labels</label>
+          <label><input type="checkbox" checked /> Timestamps</label>
+          <label><input type="checkbox" /> Keep verbatim copy alongside format</label>
+          <label><input type="checkbox" /> Notify me when done</label>
+        </div>
+      </div>
+      <div class="panel-foot">
+        <button class="btn">Cancel</button>
+        <button class="btn primary">Add to queue</button>
+      </div>
+    </aside>
+
+    <script>
+      const wave = document.getElementById('wave');
+      for (let i = 0; i < 70; i++) {
+        const b = document.createElement('i');
+        b.style.height = 3 + Math.abs(Math.sin(i * 0.55) * Math.sin(i * 0.13)) * 24 + 'px';
+        wave.appendChild(b);
+      }
+      const tpls = document.getElementById('tpls');
+      document.querySelectorAll('#mode div').forEach((d) =>
+        d.addEventListener('click', () => {
+          document.querySelectorAll('#mode div').forEach((x) => x.classList.toggle('on', x === d));
+          tpls.classList.toggle('off', d.dataset.m === 'v');
+        })
+      );
+      tpls.querySelectorAll('.tpl').forEach((t) =>
+        t.addEventListener('click', () => tpls.querySelectorAll('.tpl').forEach((x) => x.classList.toggle('on', x === t)))
+      );
+      document.querySelectorAll('.chip').forEach((c) =>
+        c.addEventListener('click', () => document.querySelectorAll('.chip').forEach((x) => x.classList.toggle('on', x === c)))
+      );
+      document.querySelectorAll('tbody tr').forEach((r) =>
+        r.addEventListener('click', () => document.querySelectorAll('tbody tr').forEach((x) => x.classList.toggle('sel', x === r)))
+      );
+    </script>
+  </body>
+</html>
