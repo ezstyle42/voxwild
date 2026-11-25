@@ -1,7 +1,7 @@
 {
   "name": "voxwild",
   "productName": "Voxwild",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Voxwild — audio transcriberen (letterlijk 1:1 of in een opmaak zoals notulen) met Mistral Voxtral en Mistral LLM's.",
   "main": "electron/main.mjs",
   "type": "module",
