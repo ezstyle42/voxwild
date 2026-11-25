@@ -12,15 +12,36 @@ export function renderMarkdown(md) {
 
 const slug = (s) => (s || 'transcript').replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '').toLowerCase();
 
+/**
+ * Plain-text consent statement for a transcript, written by Voxwild (not the
+ * language model) so it is always exact. Empty for transcripts made before
+ * consent was recorded.
+ */
+export function consentLine(item) {
+  const c = item?.consent;
+  if (!c?.confirmedAt) return '';
+  const at = new Date(c.confirmedAt);
+  const date = at.toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric' });
+  const time = at.toLocaleTimeString('nl-NL', { hour: '2-digit', minute: '2-digit' });
+  const how = c.scope === 'upload' ? 'bij het uploaden in Voxwild' : 'bij de start van de live opname in Voxwild';
+  return `Opname met toestemming: “${c.text}” — bevestigd op ${date} om ${time}, ${how}.`;
+}
+
+/** Markdown closing block with the consent statement (or '' if none). */
+export function consentFooter(item) {
+  const line = consentLine(item);
+  return line ? `\n\n---\n\n*${line}*\n` : '';
+}
+
 /** Markdown for the current view (formatted output, or verbatim if none). */
 function viewMarkdown(item, view) {
-  if (view === 'formatted' && item.formatted) return item.formatted;
+  if (view === 'formatted' && item.formatted) return item.formatted + consentFooter(item);
   const lines = [`# ${item.title}`, ''];
   for (const g of item.segments || []) {
     const who = g.speaker ? `**${speakerName(item, g.speaker)}:** ` : '';
     lines.push(`\`${fmtTime(g.start)}\` ${who}${g.text}`, '');
   }
-  return lines.join('\n');
+  return lines.join('\n') + consentFooter(item);
 }
 
 function srt(item) {
@@ -90,7 +111,7 @@ export async function exportItem(item, kind, view) {
       return platform.saveFile({
         defaultName: `${name}.txt`, mime: 'text/plain',
         filters: [{ name: 'Tekst', extensions: ['txt'] }],
-        data: view === 'formatted' && item.formatted ? item.formatted : transcriptText(item),
+        data: (view === 'formatted' && item.formatted ? item.formatted : transcriptText(item)) + (consentLine(item) ? `\n\n---\n${consentLine(item)}\n` : ''),
       });
     case 'md':
       return platform.saveFile({ defaultName: `${name}.md`, mime: 'text/markdown', filters: [{ name: 'Markdown', extensions: ['md'] }], data: md });

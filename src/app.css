@@ -124,6 +124,10 @@ select.input { cursor: pointer; }
 .formatted th { background: var(--panel-2); color: var(--muted); font-weight: 600; }
 .formatted code { color: var(--muted); }
 .formatted-empty { color: var(--muted); }
+.formatted hr { border: 0; border-top: 1px solid var(--line); margin: 26px 0 12px; }
+.formatted hr + p { font-size: 12.5px; color: var(--muted); }
+.formatted hr + p em { font-style: normal; }
+.formatted hr + p em::before { content: "✓ "; color: var(--ok); }
 
 /* Player */
 .play { border: 0; cursor: pointer; }

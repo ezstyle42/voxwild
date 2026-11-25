@@ -4,7 +4,7 @@ import { isDesktop, platform } from './platform.js';
 import { LANGUAGES, loadSettings, saveSettings, settings, template } from './settings.js';
 import { decodeFile, encodeWav, listMicrophones, Recorder, SAMPLE_RATE } from './audio.js';
 import { fmtTime, formatTranscript, speakerLabeler, speakerName, transcribeChunk, transcribePcm, transcriptText } from './transcribe.js';
-import { exportItem, renderMarkdown } from './export.js';
+import { consentFooter, consentLine, exportItem, renderMarkdown } from './export.js';
 import { openSettings } from './settings-ui.js';
 
 const $ = (id) => document.getElementById(id);
@@ -172,7 +172,7 @@ function renderDoc() {
 
   // formatted
   const f = $('formatted');
-  if (it.formatted) f.innerHTML = renderMarkdown(it.formatted);
+  if (it.formatted) f.innerHTML = renderMarkdown(it.formatted + consentFooter(it));
   else if (!template(it.templateId).prompt) f.innerHTML = '<p class="formatted-empty">Dit sjabloon is letterlijk 1:1 — er is geen opgemaakte versie. Kies een ander sjabloon rechts, bijvoorbeeld Notulen.</p>';
   else f.innerHTML = `<p class="formatted-empty">${it.status === 'formatting' ? 'Bezig met opmaken…' : 'Nog geen opgemaakte versie. Klik rechts op “Opmaak genereren”.'}</p>`;
 
@@ -236,7 +236,8 @@ document.querySelectorAll('.tab').forEach((t) => t.addEventListener('click', () 
 $('btnCopy').addEventListener('click', async () => {
   const it = selected();
   if (!it) return;
-  const text = state.view === 'formatted' && it.formatted ? it.formatted : transcriptText(it, { timestamps: settings().timestamps });
+  const body = state.view === 'formatted' && it.formatted ? it.formatted : transcriptText(it, { timestamps: settings().timestamps });
+  const text = body + (consentLine(it) ? `\n\n---\n${consentLine(it)}` : '');
   await navigator.clipboard.writeText(text);
   toast('Gekopieerd naar het klembord.');
 });
